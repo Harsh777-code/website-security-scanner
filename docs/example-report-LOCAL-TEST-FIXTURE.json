@@ -1,0 +1,1076 @@
+{
+  "report": {
+    "generator": "Website Security Scanner 1.0.0",
+    "format_version": 1,
+    "exported_at": "2026-12-18T10:15:25.117072+00:00",
+    "source": "Stored results of an actual scan; nothing in this file is sample data."
+  },
+  "scan": {
+    "scan_id": "6d0f2254b36a42478a2de57f098502f2",
+    "tool": {
+      "name": "Website Security Scanner",
+      "version": "1.0.0"
+    },
+    "status": "completed",
+    "started_at": "2026-12-18T10:15:24.975259+00:00",
+    "finished_at": "2026-12-18T10:15:25.015069+00:00",
+    "duration_seconds": 0.04,
+    "target": {
+      "input_url": "https://127.0.0.1:35077/",
+      "scanned_url": "https://127.0.0.1:35077/",
+      "final_url": "https://127.0.0.1:35077/",
+      "host": "127.0.0.1",
+      "port": 35077,
+      "resolved_ips": [
+        "127.0.0.1"
+      ],
+      "main_response": {
+        "status": 200,
+        "reason": "OK",
+        "tls_version": "TLSv1.3",
+        "elapsed_ms": 3
+      }
+    },
+    "score": {
+      "score": 13,
+      "rating": "Poor",
+      "risk_level": "High",
+      "total_findings": 16,
+      "severity_counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 6,
+        "low": 8,
+        "info": 1
+      },
+      "passed_checks": 16,
+      "failed_checks": 15,
+      "not_tested_checks": 0,
+      "informational_checks": 4,
+      "total_checks": 35,
+      "deductions": [
+        {
+          "key": "path.env",
+          "title": "Potentially exposed sensitive file: /.env",
+          "severity": "high",
+          "points": 15
+        },
+        {
+          "key": "cookie.missing_httponly",
+          "title": "Cookies set without the HttpOnly flag",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "cookie.missing_secure",
+          "title": "Cookies set without the Secure flag",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "header.content-security-policy.missing",
+          "title": "Content-Security-Policy header is missing",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "header.strict-transport-security.missing",
+          "title": "Strict-Transport-Security header is missing",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "header.x-frame-options.missing",
+          "title": "X-Frame-Options header is missing",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "mixed.content",
+          "title": "Mixed content: HTTP resources referenced by an HTTPS page",
+          "severity": "medium",
+          "points": 8
+        },
+        {
+          "key": "cache.cookie_response_cacheable",
+          "title": "Response that sets cookies may be cached",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "cookie.samesite_issues",
+          "title": "Cookies with missing or unsafe SameSite configuration",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "disclosure.server",
+          "title": "Server header discloses software and version",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "header.cross-origin-opener-policy.missing",
+          "title": "Cross-Origin-Opener-Policy header is missing",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "header.cross-origin-resource-policy.missing",
+          "title": "Cross-Origin-Resource-Policy header is missing",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "header.permissions-policy.missing",
+          "title": "Permissions-Policy header is missing",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "header.referrer-policy.missing",
+          "title": "Referrer-Policy header is missing",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "header.x-content-type-options.missing",
+          "title": "X-Content-Type-Options header is missing",
+          "severity": "low",
+          "points": 3
+        },
+        {
+          "key": "path.security_txt.missing",
+          "title": "No security.txt published",
+          "severity": "info",
+          "points": 0
+        }
+      ],
+      "methodology": [
+        "The score starts at 100.",
+        "Each unique finding deducts points by severity: Critical 25, High 15, Medium 8, Low 3, Informational 0. The minimum score is 0.",
+        "Findings are de-duplicated by key, so one underlying issue is only deducted once even if several checks observed it.",
+        "Checks that could not be performed (timeouts, blocked targets, not applicable) are reported as 'Not tested' and never reduce the score.",
+        "Informational observations (for example a Server header without a version number) are listed but cost 0 points.",
+        "Rating: 90-100 Excellent, 75-89 Good, 50-74 Needs Improvement, 0-49 Poor. The risk level is the highest severity among scored findings.",
+        "Because untested checks are not penalised, always read the 'Not tested' count next to the score."
+      ],
+      "disclaimer": "This score is an educational heuristic computed from a small set of passive, non-invasive checks. It is not a formal security assessment, penetration test or certification, and a high score does not mean a site is secure."
+    },
+    "findings": [
+      {
+        "key": "path.env",
+        "title": "Potentially exposed sensitive file: /.env",
+        "severity": "high",
+        "category": "Exposed paths",
+        "description": "The server answered HTTP 200 with Content-Type 'text/plain' (size 1 bytes). File contents were deliberately not read. An HTTP 200 does not prove a vulnerability, but this path normally must not be public.",
+        "why_it_matters": "Files such as environment files, backups or repository metadata frequently contain credentials, API keys or source code that attackers can use directly.",
+        "remediation": "Verify manually. If the file is real, remove it from the web root, block the path at the web server, and rotate any secrets it may have contained.",
+        "example": "# nginx\nlocation ~ /\\.(env|git) { deny all; return 404; }\nlocation ~* \\.(bak|zip|sql)$ { deny all; return 404; }",
+        "evidence": {
+          "path": "/.env",
+          "status_code": 200,
+          "content_type": "text/plain",
+          "content_length": 1
+        }
+      },
+      {
+        "key": "cookie.missing_httponly",
+        "title": "Cookies set without the HttpOnly flag",
+        "severity": "medium",
+        "category": "Cookie security",
+        "description": "1 cookie(s) lack HttpOnly: sessionid. Cookies that JavaScript must read (for example some CSRF tokens) may legitimately omit it.",
+        "why_it_matters": "If the site has an XSS flaw, script running in the page can read cookies that are not HttpOnly and steal sessions.",
+        "remediation": "Add HttpOnly to cookies that client-side JavaScript does not need to read.",
+        "example": "Set-Cookie: session=<value>; Secure; HttpOnly; SameSite=Lax",
+        "evidence": {
+          "cookies": [
+            "sessionid"
+          ]
+        }
+      },
+      {
+        "key": "cookie.missing_secure",
+        "title": "Cookies set without the Secure flag",
+        "severity": "medium",
+        "category": "Cookie security",
+        "description": "1 cookie(s) were set over HTTPS without the Secure attribute: sessionid.",
+        "why_it_matters": "Cookies without Secure can be sent over plain HTTP, where a network attacker can read or steal them (including session cookies).",
+        "remediation": "Add the Secure attribute to every cookie, especially session and authentication cookies.",
+        "example": "Set-Cookie: session=<value>; Secure; HttpOnly; SameSite=Lax; Path=/",
+        "evidence": {
+          "cookies": [
+            "sessionid"
+          ]
+        }
+      },
+      {
+        "key": "header.content-security-policy.missing",
+        "title": "Content-Security-Policy header is missing",
+        "severity": "medium",
+        "category": "HTTP security headers",
+        "description": "No enforced Content-Security-Policy header was returned.",
+        "why_it_matters": "CSP limits where scripts, frames and other resources may load from, which greatly reduces the impact of cross-site scripting (XSS) and data injection.",
+        "remediation": "Define a restrictive policy. Prefer nonces or hashes over 'unsafe-inline', avoid wildcard sources, and add object-src 'none', base-uri 'self' and frame-ancestors.",
+        "example": "Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+        "evidence": {
+          "header": "Content-Security-Policy",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.strict-transport-security.missing",
+        "title": "Strict-Transport-Security header is missing",
+        "severity": "medium",
+        "category": "HTTP security headers",
+        "description": "No Strict-Transport-Security header was returned over HTTPS.",
+        "why_it_matters": "HSTS tells browsers to use HTTPS only, which prevents protocol-downgrade and cookie-hijacking attacks on first-party traffic.",
+        "remediation": "Send HSTS on all HTTPS responses with a max-age of at least one year. Add includeSubDomains once every subdomain supports HTTPS.",
+        "example": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+        "evidence": {
+          "header": "Strict-Transport-Security",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.x-frame-options.missing",
+        "title": "X-Frame-Options header is missing",
+        "severity": "medium",
+        "category": "HTTP security headers",
+        "description": "Neither X-Frame-Options nor a CSP frame-ancestors directive was returned, so the page may be framed by other sites.",
+        "why_it_matters": "Pages that can be framed by other sites are exposed to clickjacking, where users are tricked into clicking hidden UI.",
+        "remediation": "Send X-Frame-Options: DENY or SAMEORIGIN, or (preferred) a CSP frame-ancestors directive.",
+        "example": "X-Frame-Options: SAMEORIGIN   (or)   Content-Security-Policy: frame-ancestors 'self'",
+        "evidence": {
+          "header": "X-Frame-Options",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "mixed.content",
+        "title": "Mixed content: HTTP resources referenced by an HTTPS page",
+        "severity": "medium",
+        "category": "Misconfiguration & disclosure",
+        "description": "The HTML references 1 active resource(s) (scripts, stylesheets, frames), 1 passive resource(s) (images, media). Examples: <script src> http://e.example/a.js; <img src> http://cdn.example/x.png.",
+        "why_it_matters": "Browsers block or warn about insecure subresources. Anything loaded over HTTP can be modified by a network attacker, and insecure form targets send user input unencrypted.",
+        "remediation": "Load every resource over https:// (or use relative URLs) and consider the upgrade-insecure-requests CSP directive as a safety net.",
+        "example": "Content-Security-Policy: upgrade-insecure-requests",
+        "evidence": {
+          "counts": {
+            "active": 1,
+            "passive": 1,
+            "forms": 0
+          },
+          "examples": [
+            {
+              "tag": "script",
+              "attribute": "src",
+              "url": "http://e.example/a.js"
+            },
+            {
+              "tag": "img",
+              "attribute": "src",
+              "url": "http://cdn.example/x.png"
+            }
+          ],
+          "mitigated_by_upgrade_insecure_requests": false
+        }
+      },
+      {
+        "key": "cache.cookie_response_cacheable",
+        "title": "Response that sets cookies may be cached",
+        "severity": "low",
+        "category": "Misconfiguration & disclosure",
+        "description": "The response sets a cookie but its Cache-Control header does not contain no-store, private or no-cache.",
+        "why_it_matters": "Shared caches could store a response containing a Set-Cookie header and serve it to other users.",
+        "remediation": "Send Cache-Control: no-store (or private) on responses that set session cookies.",
+        "example": "Cache-Control: no-store",
+        "evidence": {
+          "cache_control": null
+        }
+      },
+      {
+        "key": "cookie.samesite_issues",
+        "title": "Cookies with missing or unsafe SameSite configuration",
+        "severity": "low",
+        "category": "Cookie security",
+        "description": "1 cookie(s) have no valid SameSite attribute (sessionid); browsers then apply their own default (usually Lax).",
+        "why_it_matters": "SameSite limits cross-site sending of cookies and is a key defence against cross-site request forgery (CSRF).",
+        "remediation": "Set SameSite=Lax (or Strict) explicitly. Use SameSite=None only together with Secure and only when cross-site use is required.",
+        "example": "Set-Cookie: session=<value>; Secure; HttpOnly; SameSite=Lax",
+        "evidence": {
+          "missing_or_invalid": [
+            "sessionid"
+          ],
+          "none_without_secure": [],
+          "prefix_violations": []
+        }
+      },
+      {
+        "key": "disclosure.server",
+        "title": "Server header discloses software and version",
+        "severity": "low",
+        "category": "Misconfiguration & disclosure",
+        "description": "The response contains 'Server: TestServer/1.0 , nginx/1.18.0'. A version number was exposed. This does not mean the software is vulnerable.",
+        "why_it_matters": "Exact versions let attackers look up known issues for that release more quickly. Hiding the banner is defence in depth, not a fix for vulnerabilities.",
+        "remediation": "Remove or genericise the header and keep the software patched.",
+        "example": "# nginx\nserver_tokens off;\n# Apache\nServerTokens Prod\nServerSignature Off",
+        "evidence": {
+          "header": "Server",
+          "value": "TestServer/1.0 , nginx/1.18.0"
+        }
+      },
+      {
+        "key": "header.cross-origin-opener-policy.missing",
+        "title": "Cross-Origin-Opener-Policy header is missing",
+        "severity": "low",
+        "category": "HTTP security headers",
+        "description": "No Cross-Origin-Opener-Policy header was returned.",
+        "why_it_matters": "Isolates your browsing context from windows opened by or opening other origins, mitigating cross-origin attacks such as XS-Leaks and Spectre-style side channels.",
+        "remediation": "Send COOP same-origin unless the site relies on cross-origin popups (then use same-origin-allow-popups).",
+        "example": "Cross-Origin-Opener-Policy: same-origin",
+        "evidence": {
+          "header": "Cross-Origin-Opener-Policy",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.cross-origin-resource-policy.missing",
+        "title": "Cross-Origin-Resource-Policy header is missing",
+        "severity": "low",
+        "category": "HTTP security headers",
+        "description": "No Cross-Origin-Resource-Policy header was returned.",
+        "why_it_matters": "Stops other origins from embedding your resources (images, scripts, data) without permission, limiting cross-origin leaks.",
+        "remediation": "Send same-origin or same-site for private resources. cross-origin is correct for deliberately public assets.",
+        "example": "Cross-Origin-Resource-Policy: same-origin",
+        "evidence": {
+          "header": "Cross-Origin-Resource-Policy",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.permissions-policy.missing",
+        "title": "Permissions-Policy header is missing",
+        "severity": "low",
+        "category": "HTTP security headers",
+        "description": "No Permissions-Policy header was returned.",
+        "why_it_matters": "Lets you disable powerful browser features (camera, microphone, geolocation...) for your pages and embedded frames.",
+        "remediation": "Disable features your site does not use and avoid granting features to every origin (*).",
+        "example": "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+        "evidence": {
+          "header": "Permissions-Policy",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.referrer-policy.missing",
+        "title": "Referrer-Policy header is missing",
+        "severity": "low",
+        "category": "HTTP security headers",
+        "description": "No Referrer-Policy was returned. Modern browsers default to strict-origin-when-cross-origin, but older ones may leak full URLs.",
+        "why_it_matters": "Controls how much of the page URL is sent to other sites in the Referer header. URLs can contain tokens, ids or private paths.",
+        "remediation": "Use a privacy-preserving value such as strict-origin-when-cross-origin or no-referrer.",
+        "example": "Referrer-Policy: strict-origin-when-cross-origin",
+        "evidence": {
+          "header": "Referrer-Policy",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "header.x-content-type-options.missing",
+        "title": "X-Content-Type-Options header is missing",
+        "severity": "low",
+        "category": "HTTP security headers",
+        "description": "X-Content-Type-Options: nosniff was not returned.",
+        "why_it_matters": "Without 'nosniff' some browsers guess content types, which can turn an uploaded or reflected file into executable script.",
+        "remediation": "Send X-Content-Type-Options: nosniff on all responses.",
+        "example": "X-Content-Type-Options: nosniff",
+        "evidence": {
+          "header": "X-Content-Type-Options",
+          "observed_value": null,
+          "issues": []
+        }
+      },
+      {
+        "key": "path.security_txt.missing",
+        "title": "No security.txt published",
+        "severity": "info",
+        "category": "Exposed paths",
+        "description": "No /.well-known/security.txt file was found. This is an optional best practice, not a vulnerability.",
+        "why_it_matters": "A security.txt tells researchers how to report vulnerabilities responsibly.",
+        "remediation": "Publish a security.txt following RFC 9116.",
+        "example": "Contact: mailto:security@example.com\nExpires: 2027-12-31T23:59:59Z",
+        "evidence": {
+          "path": "/.well-known/security.txt",
+          "status_code": 404,
+          "content_type": "text/plain",
+          "content_length": 9
+        }
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "dns.resolve",
+        "name": "DNS resolution",
+        "category": "DNS",
+        "status": "passed",
+        "detail": "Resolved to 1 public address(es).",
+        "finding_key": null
+      },
+      {
+        "check_id": "tls.https_available",
+        "name": "HTTPS available",
+        "category": "TLS / SSL",
+        "status": "passed",
+        "detail": "A TLS connection could be established.",
+        "finding_key": null
+      },
+      {
+        "check_id": "tls.certificate_trust",
+        "name": "Certificate trusted and matches hostname",
+        "category": "TLS / SSL",
+        "status": "passed",
+        "detail": "Certificate chain and hostname verified.",
+        "finding_key": null
+      },
+      {
+        "check_id": "tls.expiry",
+        "name": "Certificate expiry",
+        "category": "TLS / SSL",
+        "status": "passed",
+        "detail": "59 days remaining.",
+        "finding_key": null
+      },
+      {
+        "check_id": "tls.protocol",
+        "name": "Negotiated TLS protocol",
+        "category": "TLS / SSL",
+        "status": "passed",
+        "detail": "Negotiated TLSv1.3.",
+        "finding_key": null
+      },
+      {
+        "check_id": "header.content-security-policy",
+        "name": "Content-Security-Policy",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No enforced Content-Security-Policy header was returned.",
+        "finding_key": "header.content-security-policy.missing"
+      },
+      {
+        "check_id": "header.strict-transport-security",
+        "name": "Strict-Transport-Security",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No Strict-Transport-Security header was returned over HTTPS.",
+        "finding_key": "header.strict-transport-security.missing"
+      },
+      {
+        "check_id": "header.x-content-type-options",
+        "name": "X-Content-Type-Options",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "X-Content-Type-Options: nosniff was not returned.",
+        "finding_key": "header.x-content-type-options.missing"
+      },
+      {
+        "check_id": "header.x-frame-options",
+        "name": "X-Frame-Options",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "Neither X-Frame-Options nor a CSP frame-ancestors directive was returned, so the page may be framed by other sites.",
+        "finding_key": "header.x-frame-options.missing"
+      },
+      {
+        "check_id": "header.referrer-policy",
+        "name": "Referrer-Policy",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No Referrer-Policy was returned. Modern browsers default to strict-origin-when-cross-origin, but older ones may leak full URLs.",
+        "finding_key": "header.referrer-policy.missing"
+      },
+      {
+        "check_id": "header.permissions-policy",
+        "name": "Permissions-Policy",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No Permissions-Policy header was returned.",
+        "finding_key": "header.permissions-policy.missing"
+      },
+      {
+        "check_id": "header.cross-origin-opener-policy",
+        "name": "Cross-Origin-Opener-Policy",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No Cross-Origin-Opener-Policy header was returned.",
+        "finding_key": "header.cross-origin-opener-policy.missing"
+      },
+      {
+        "check_id": "header.cross-origin-resource-policy",
+        "name": "Cross-Origin-Resource-Policy",
+        "category": "HTTP security headers",
+        "status": "failed",
+        "detail": "No Cross-Origin-Resource-Policy header was returned.",
+        "finding_key": "header.cross-origin-resource-policy.missing"
+      },
+      {
+        "check_id": "header.cross-origin-embedder-policy",
+        "name": "Cross-Origin-Embedder-Policy",
+        "category": "HTTP security headers",
+        "status": "info",
+        "detail": "No Cross-Origin-Embedder-Policy header was returned. This header is only needed for cross-origin isolation and is not a baseline requirement.",
+        "finding_key": null
+      },
+      {
+        "check_id": "cookie.secure",
+        "name": "Secure flag",
+        "category": "Cookie security",
+        "status": "failed",
+        "detail": "1 cookie(s) lack Secure.",
+        "finding_key": "cookie.missing_secure"
+      },
+      {
+        "check_id": "cookie.httponly",
+        "name": "HttpOnly flag",
+        "category": "Cookie security",
+        "status": "failed",
+        "detail": "1 cookie(s) lack HttpOnly.",
+        "finding_key": "cookie.missing_httponly"
+      },
+      {
+        "check_id": "cookie.samesite",
+        "name": "SameSite attribute",
+        "category": "Cookie security",
+        "status": "failed",
+        "detail": "1 cookie(s) have no valid SameSite attribute (sessionid); browsers then apply their own default (usually Lax)",
+        "finding_key": "cookie.samesite_issues"
+      },
+      {
+        "check_id": "disclosure.server",
+        "name": "Server",
+        "category": "Misconfiguration & disclosure",
+        "status": "failed",
+        "detail": "Discloses: TestServer/1.0 , nginx/1.18.0",
+        "finding_key": "disclosure.server"
+      },
+      {
+        "check_id": "disclosure.x_powered_by",
+        "name": "X-Powered-By",
+        "category": "Misconfiguration & disclosure",
+        "status": "passed",
+        "detail": "No X-Powered-By header returned.",
+        "finding_key": null
+      },
+      {
+        "check_id": "disclosure.other_headers",
+        "name": "Framework/debug headers",
+        "category": "Misconfiguration & disclosure",
+        "status": "passed",
+        "detail": "No framework or debug headers returned.",
+        "finding_key": null
+      },
+      {
+        "check_id": "cors.policy",
+        "name": "CORS policy",
+        "category": "Misconfiguration & disclosure",
+        "status": "passed",
+        "detail": "No permissive CORS header observed on this response.",
+        "finding_key": null
+      },
+      {
+        "check_id": "cache.cookie_response",
+        "name": "Caching of cookie-setting responses",
+        "category": "Misconfiguration & disclosure",
+        "status": "failed",
+        "detail": "Cacheable response sets a cookie.",
+        "finding_key": "cache.cookie_response_cacheable"
+      },
+      {
+        "check_id": "mixed.content",
+        "name": "Mixed content (HTTP resources on an HTTPS page)",
+        "category": "Misconfiguration & disclosure",
+        "status": "failed",
+        "detail": "1 active resource(s) (scripts, stylesheets, frames); 1 passive resource(s) (images, media)",
+        "finding_key": "mixed.content"
+      },
+      {
+        "check_id": "redirect.http_to_https",
+        "name": "HTTP redirects to HTTPS",
+        "category": "Redirects & transport",
+        "status": "passed",
+        "detail": "HTTP redirects to HTTPS (301).",
+        "finding_key": null
+      },
+      {
+        "check_id": "redirect.chain",
+        "name": "Redirect chain behaviour",
+        "category": "Redirects & transport",
+        "status": "passed",
+        "detail": "No unexpected redirect behaviour observed.",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.robots_txt",
+        "name": "/robots.txt",
+        "category": "Exposed paths",
+        "status": "info",
+        "detail": "Accessible. Public by design; review that it does not list sensitive paths.",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.sitemap_xml",
+        "name": "/sitemap.xml",
+        "category": "Exposed paths",
+        "status": "info",
+        "detail": "Not available (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.well_known_security_txt",
+        "name": "/.well-known/security.txt",
+        "category": "Exposed paths",
+        "status": "info",
+        "detail": "Not found (optional best practice).",
+        "finding_key": "path.security_txt.missing"
+      },
+      {
+        "check_id": "path.env",
+        "name": "/.env",
+        "category": "Exposed paths",
+        "status": "failed",
+        "detail": "HTTP 200 (text/plain): potentially exposed, manual verification required.",
+        "finding_key": "path.env"
+      },
+      {
+        "check_id": "path.backup_zip",
+        "name": "/backup.zip",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.config_php_bak",
+        "name": "/config.php.bak",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.admin",
+        "name": "/admin/",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.uploads",
+        "name": "/uploads/",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.git_head",
+        "name": "/.git/HEAD",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      },
+      {
+        "check_id": "path.server_status",
+        "name": "/server-status",
+        "category": "Exposed paths",
+        "status": "passed",
+        "detail": "Not found (HTTP 404).",
+        "finding_key": null
+      }
+    ],
+    "modules": {
+      "dns": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "hostname": "127.0.0.1",
+          "addresses": [
+            {
+              "ip": "127.0.0.1",
+              "version": 4
+            }
+          ],
+          "note": "Only A/AAAA addresses are retrieved; other record types are not queried."
+        }
+      },
+      "tls": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "host": "127.0.0.1",
+          "port": 35077,
+          "state": "valid",
+          "state_label": "Valid certificate",
+          "verified": true,
+          "https_available": true,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384 (256-bit)",
+          "subject": "commonName=test-server",
+          "subject_cn": "test-server",
+          "issuer": "commonName=WSS Test CA",
+          "issuer_cn": "WSS Test CA",
+          "not_before": "2026-12-17T10:15:24+00:00",
+          "not_after": "2027-02-16T10:15:24+00:00",
+          "days_remaining": 59,
+          "san": [
+            "IP Address:127.0.0.1"
+          ],
+          "verification_error": null,
+          "details_source": "verified_handshake",
+          "note": "Only the protocol version negotiated with this scanner is reported; supported TLS versions were not enumerated."
+        }
+      },
+      "headers": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "headers": [
+            {
+              "name": "Content-Security-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "medium",
+              "explanation": "No enforced Content-Security-Policy header was returned.",
+              "recommended": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+              "notes": []
+            },
+            {
+              "name": "Strict-Transport-Security",
+              "value": null,
+              "status": "missing",
+              "severity": "medium",
+              "explanation": "No Strict-Transport-Security header was returned over HTTPS.",
+              "recommended": "max-age=31536000; includeSubDomains",
+              "notes": []
+            },
+            {
+              "name": "X-Content-Type-Options",
+              "value": null,
+              "status": "missing",
+              "severity": "low",
+              "explanation": "X-Content-Type-Options: nosniff was not returned.",
+              "recommended": "nosniff",
+              "notes": []
+            },
+            {
+              "name": "X-Frame-Options",
+              "value": null,
+              "status": "missing",
+              "severity": "medium",
+              "explanation": "Neither X-Frame-Options nor a CSP frame-ancestors directive was returned, so the page may be framed by other sites.",
+              "recommended": "DENY or SAMEORIGIN (or CSP frame-ancestors)",
+              "notes": []
+            },
+            {
+              "name": "Referrer-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "low",
+              "explanation": "No Referrer-Policy was returned. Modern browsers default to strict-origin-when-cross-origin, but older ones may leak full URLs.",
+              "recommended": "strict-origin-when-cross-origin",
+              "notes": []
+            },
+            {
+              "name": "Permissions-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "low",
+              "explanation": "No Permissions-Policy header was returned.",
+              "recommended": "camera=(), microphone=(), geolocation=()",
+              "notes": []
+            },
+            {
+              "name": "Cross-Origin-Opener-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "low",
+              "explanation": "No Cross-Origin-Opener-Policy header was returned.",
+              "recommended": "same-origin",
+              "notes": []
+            },
+            {
+              "name": "Cross-Origin-Resource-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "low",
+              "explanation": "No Cross-Origin-Resource-Policy header was returned.",
+              "recommended": "same-origin or same-site",
+              "notes": []
+            },
+            {
+              "name": "Cross-Origin-Embedder-Policy",
+              "value": null,
+              "status": "missing",
+              "severity": "info",
+              "explanation": "No Cross-Origin-Embedder-Policy header was returned. This header is only needed for cross-origin isolation and is not a baseline requirement.",
+              "recommended": "require-corp (only if cross-origin isolation is needed)",
+              "notes": []
+            }
+          ],
+          "scanned_over": "https"
+        }
+      },
+      "cookies": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "cookies": [
+            {
+              "name": "sessionid",
+              "secure": false,
+              "httponly": false,
+              "samesite": null,
+              "path": "/",
+              "domain_set": false,
+              "persistent": false,
+              "session_like": true,
+              "issues": [
+                "missing Secure",
+                "missing HttpOnly",
+                "missing SameSite"
+              ]
+            }
+          ],
+          "count": 1,
+          "scanned_over": "https",
+          "note": "Only cookies set on the responses fetched during this scan are analysed. Cookie values are never stored."
+        }
+      },
+      "disclosure": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "disclosed": [
+            {
+              "header": "Server",
+              "value": "TestServer/1.0 , nginx/1.18.0"
+            }
+          ],
+          "note": "Disclosure is not the same as vulnerability: none of these findings claims the software is exploitable."
+        }
+      },
+      "mixed_content": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "active": [
+            {
+              "tag": "script",
+              "attribute": "src",
+              "url": "http://e.example/a.js"
+            }
+          ],
+          "passive": [
+            {
+              "tag": "img",
+              "attribute": "src",
+              "url": "http://cdn.example/x.png"
+            }
+          ],
+          "forms": [],
+          "counts": {
+            "active": 1,
+            "passive": 1,
+            "forms": 0
+          },
+          "truncated": false,
+          "limitations": [
+            "Only the HTML of the first page that was fetched (up to the size cap) is inspected; other pages are not crawled.",
+            "JavaScript is not executed, so resources added dynamically are not seen.",
+            "Resources referenced only from CSS (url(...)) or inside inline scripts are not analysed.",
+            "Protocol-relative (//host) and relative URLs inherit https and are not reported.",
+            "A truncated response is only partially analysed."
+          ],
+          "upgrade_insecure_requests": false
+        }
+      },
+      "redirects": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "probe_url": "http://127.0.0.1:35667/",
+          "state": "redirects_to_https",
+          "chain": [
+            {
+              "from": "http://127.0.0.1:35667/",
+              "status": 301,
+              "to": "https://127.0.0.1:35077/"
+            }
+          ],
+          "final_url": "https://127.0.0.1:35077/",
+          "redirects_to_https": true,
+          "main_request_chain": []
+        }
+      },
+      "paths": {
+        "status": "completed",
+        "reason": "",
+        "data": {
+          "base_url": "https://127.0.0.1:35077",
+          "entries": [
+            {
+              "path": "/robots.txt",
+              "label": "robots.txt",
+              "kind": "public",
+              "status_code": 200,
+              "outcome": "accessible",
+              "content_type": "text/plain",
+              "content_length": 13,
+              "redirect_to": null,
+              "assessment": "Accessible. Public by design; review that it does not list sensitive paths.",
+              "severity": null
+            },
+            {
+              "path": "/sitemap.xml",
+              "label": "sitemap.xml",
+              "kind": "public",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not available (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/.well-known/security.txt",
+              "label": "security.txt (RFC 9116)",
+              "kind": "security_txt",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (optional best practice).",
+              "severity": "info"
+            },
+            {
+              "path": "/.env",
+              "label": "Environment file",
+              "kind": "sensitive_file",
+              "status_code": 200,
+              "outcome": "accessible",
+              "content_type": "text/plain",
+              "content_length": 1,
+              "redirect_to": null,
+              "assessment": "HTTP 200 (text/plain): potentially exposed, manual verification required.",
+              "severity": "high"
+            },
+            {
+              "path": "/backup.zip",
+              "label": "Backup archive",
+              "kind": "sensitive_file",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/config.php.bak",
+              "label": "Configuration backup",
+              "kind": "sensitive_file",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/admin/",
+              "label": "Admin area",
+              "kind": "admin",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/uploads/",
+              "label": "Uploads directory",
+              "kind": "directory",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/.git/HEAD",
+              "label": "Git repository metadata",
+              "kind": "sensitive_file",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            },
+            {
+              "path": "/server-status",
+              "label": "Apache server status page",
+              "kind": "status_page",
+              "status_code": 404,
+              "outcome": "not_found",
+              "content_type": "text/plain",
+              "content_length": 9,
+              "redirect_to": null,
+              "assessment": "Not found (HTTP 404).",
+              "severity": null
+            }
+          ],
+          "baseline": {
+            "status_code": 404,
+            "content_type": "text/plain"
+          },
+          "limits": {
+            "max_paths": 25,
+            "delay_seconds": 0.0,
+            "bodies_read": "never for sensitive files; <=4096 bytes in memory for 3 non-sensitive pages"
+          },
+          "note": "HTTP 200 means a path responded, not that a vulnerability exists. File contents are never read or stored.",
+          "tested": 10
+        }
+      }
+    },
+    "limitations": [
+      "Only passive, read-only checks are performed. No payloads are sent and no vulnerabilities are exploited.",
+      "DNS information is limited to the A/AAAA addresses the operating system resolves (no CNAME/MX/TXT enumeration).",
+      "TLS: only the protocol negotiated with this scanner is reported; supported protocol versions and cipher suites are not enumerated.",
+      "Only one page (the URL entered) and a short, fixed list of well-known paths are requested; the site is not crawled.",
+      "File contents of potentially sensitive paths are never read, so an HTTP 200 there needs manual verification.",
+      "Redirects to other hosts are not followed because only the host you entered is authorised.",
+      "Checks that could not run are marked 'Not tested' and do not affect the score.",
+      "The score is an educational heuristic, not a security certification."
+    ]
+  }
+}
